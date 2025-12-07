@@ -9,3 +9,14 @@
 4. Bagaimana keyword super membantu membedakan atribut yang memiliki nama sama antara parent dan child?
 
 5. Mengapa pendekatan inheritance lebih efisien dibanding menyalin ulang seluruh atribut dan method ke dalam class Member?
+
+Jawab
+1. Constructor di class Member perlu memanggil constructor Customer lewat super(...) karena data dasarnya memang berasal dari class Customer. Jadi sebelum menambah data khusus seperti poin dan level, bagian dasarnya harus dibereskan dulu oleh constructor parent.
+
+2. super.tampilkanInfo() dipanggil supaya informasi dasar yang sudah dibuat di class Customer tetap muncul tanpa harus menulis ulang semuanya. Setelah itu barulah subclass menambahkan info tambahan miliknya sendiri.
+
+3. super.method() penting kalau subclass mau menambah perilaku baru tapi tetap menjalankan proses yang sudah dibuat di parent. Misalnya parent punya perhitungan atau pengecekan tertentu yang memang harus tetap dijalankan.
+
+4. Keyword super membantu membedakan atribut ketika nama variabel di parent dan child kebetulan sama. Dengan super.namaVariabel, program tahu kalau yang dipakai adalah milik parent, bukan milik child.
+
+5. Menggunakan inheritance jauh lebih praktis daripada menyalin ulang semuanya ke class Member. Selain menghindari duplikasi kode, cara ini juga bikin program lebih mudah dirawat karena perubahan cukup dilakukan di satu tempat, yaitu di parent class.

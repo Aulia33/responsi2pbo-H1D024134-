@@ -1,49 +1,41 @@
 public class KapalEksplorasi extends KendaraanGalaksi {
 
-    // ==========================================================
-    // ATRIBUT KHUSUS
-    // ==========================================================
+    private int modulScan;
 
-    // TODO:
-    // private int modulScan   // kemampuan scan planet (level 1–5)
+    public KapalEksplorasi(String nama, int kapasitas, int modulScan) {
+        super(nama, kapasitas);
+        this.modulScan = modulScan;
+    }
 
+    @Override
+    void aktifkanMesin() {
+        if (getLevelEnergi() < 15) {
+            System.out.println("Energi tidak mencukupi untuk memulai ekspedisi!");
+        } else {
+            System.out.println("Kapal eksplorasi siap berangkat!");
+        }
+    }
 
-    // ==========================================================
-    // CONSTRUCTOR
-    // ==========================================================
+    @Override
+    void jelajah(int jarak) {
+        int konsumsi = jarak * 2;
+        if (getLevelEnergi() < konsumsi) {
+            System.out.println("Energi tidak mencukupi untuk menjelajah sejauh " + jarak + " km.");
+        } else {
+            setLevelEnergi(getLevelEnergi() - konsumsi);
+            System.out.println("Kapal eksplorasi menjelajah sejauh " + jarak + " km.");
+        }
+    }
 
-    // TODO:
-    // Constructor menerima:
-    //   - namaKendaraan
-    //   - kapasitasPenumpang
-    //   - modulScan
+    @Override
+    void isiEnergi(int jumlah) {
+        int energiAkhir = Math.min(100, getLevelEnergi() + jumlah);
+        setLevelEnergi(energiAkhir);
+        System.out.println("Energi kapal kini " + energiAkhir + "%");
+    }
 
-
-    // ==========================================================
-    // IMPLEMENTASI ABSTRACT METHOD
-    // ==========================================================
-
-    // @Override aktifkanMesin()
-    // Jika energi < 15 → "Energi tidak mencukupi untuk memulai ekspedisi!"
-    // Jika cukup → "Kapal eksplorasi siap berangkat!"
-
-
-    // @Override jelajah(int jarak)
-    // Konsumsi energi: 2% per 1 km (lebih efisien).
-    // Jika cukup → kurangi energi & tampilkan jarak perjalanan.
-
-
-    // @Override isiEnergi(int jumlah)
-    // Tambah energi secara bertahap sampai 100%.
-    // Tampilkan pesan pengisian.
-
-
-    // ==========================================================
-    // METHOD KHUSUS
-    // ==========================================================
-
-    // TODO:
-    // void scanPlanet(String namaPlanet)
-    // Tampilkan:
-    // "Melakukan scan pada planet [namaPlanet] dengan modul level [modulScan]."
+    public void scanPlanet(String planet) {
+        System.out.println("Melakukan scan pada planet " + planet +
+                " dengan modul level " + modulScan + ".");
+    }
 }
